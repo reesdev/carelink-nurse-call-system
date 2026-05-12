@@ -1,0 +1,57 @@
+server:
+  port: ${APP_PORT:5001}
+
+spring:
+  application:
+    name: hospital-critical-alert
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/nursecall}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  cache:
+    type: ${CACHE_TYPE:simple}
+    cache-names:
+      - rooms
+      - callTypes
+      - devices
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      repositories:
+        enabled: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+storage:
+  evidence-dir: ${EVIDENCE_DIR:uploads/evidence}
+
+messaging:
+  alert-exchange: ${ALERT_EXCHANGE:hospital.alerts}
+  alert-routing-key: ${ALERT_ROUTING_KEY:critical-alert.created}
